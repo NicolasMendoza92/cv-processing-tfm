@@ -58,7 +58,7 @@ export const candidateSchema = z.object({
   numChildren: z.number().int().min(0).optional().nullable(),
   workDisability: z.boolean().default(false).nullable(),
   disabilityFlag: z.boolean().default(false).nullable(), 
-  jobSeeker: z.boolean().default(false).nullable(),
+  jobSeeker: z.boolean().default(true).nullable(),
   weaknesses: z.string().optional().nullable(),
   trainingProfile: z.string().optional().nullable(),
   employabilityScore: z

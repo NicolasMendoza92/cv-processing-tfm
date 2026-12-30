@@ -49,6 +49,8 @@ export async function POST(request: NextRequest) {
         numLanguages: validatedData.numLanguages,
         hasCar: validatedData.hasCar,
         numChildren: validatedData.numChildren,
+        workDisability: validatedData.workDisability,
+        disabilityFlag: validatedData.disabilityFlag,
         jobSeeker: validatedData.jobSeeker,
         criminalRecord: validatedData.criminalRecord,
         restrainingOrder: validatedData.restrainingOrder,

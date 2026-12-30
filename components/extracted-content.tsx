@@ -24,7 +24,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import {
   mapCandidateExtractedDataToDetails,
-  mapExtractedDataToCandidateToAnalyze,
+  transformToCandidateToAnalyze,
 } from "@/utils";
 
 export default function ExtractedContent({ id }: { id: string }) {
@@ -76,9 +76,11 @@ export default function ExtractedContent({ id }: { id: string }) {
         "Starting re-analysis for candidate ID:",
         originalExtractedData,
       );
-      // ✅ Payload: datos ORIGINALES del CV (no edits)
-      const payload = mapExtractedDataToCandidateToAnalyze(
-        originalExtractedData,
+      // La API devuelve la fila completa: se envían también los datos sociolaborales,
+      // igual que en la primera evaluación
+      const payload = transformToCandidateToAnalyze(
+        { ...originalExtractedData, cvFileName: candidateDetails.cvFileName },
+        originalExtractedData.id,
       );
       console.log("Re-analyzing con datos extraídos:", payload);
 

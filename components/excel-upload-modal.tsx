@@ -62,10 +62,6 @@ export function ExcelUploadModal({
     onDrop,
     accept: {
       "text/csv": [".csv"],
-      "application/vnd.ms-excel": [".xls"],
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
-        ".xlsx",
-      ],
     },
     maxFiles: 1,
   });
@@ -117,10 +113,10 @@ export function ExcelUploadModal({
             ) : (
               <>
                 <p className="text-lg font-medium mb-2">
-                  Arrastra tu Excel con ofertas o haz clic para seleccionar
+                  Arrastra tu CSV con ofertas o haz clic para seleccionar
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Formatos aceptados: CSV, XLS, XLSX
+                  Formato aceptado: CSV
                 </p>
               </>
             )}

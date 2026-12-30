@@ -607,7 +607,7 @@ export function ExtendedDataModal({
                 <div className="flex items-center space-x-2">
                   <Checkbox
                     id="jobSeeker"
-                    checked={formData.jobSeeker || false}
+                    checked={formData.jobSeeker ?? true}
                     onCheckedChange={(checked) =>
                       setFormData({
                         ...formData,

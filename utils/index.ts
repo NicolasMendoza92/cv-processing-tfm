@@ -7,38 +7,6 @@ import {
 } from "@/types";
 
 
-export function mapExtractedDataToCandidateToAnalyze(
-  data: CandidateExtractedData
-): CandidateToAnalyzeType {
-  return {
-    id: data.id,
-    name: data.name,
-    summary: data.summary ?? null,
-    
-    // Arrays directos
-    experience: data.experience || [],
-    education: data.education || [],
-    languages: data.languages || [],
-    skills: data.skills || [],
-    
-    // Demográficos: derivados + nulls
-    gender: null, // no en ExtractedData
-    age: null,
-    maritalStatus: null,
-    birthCountry: null,
-    numLanguages: null,
-    hasCar: null,
-    criminalRecord: data.previousIncarceration === "Si" ? true : null,
-    restrainingOrder: null,
-    numChildren: null,
-    workDisability: data.disability === "Si" ? true : null,
-    disabilityFlag: data.disability === "Si" ? true : null,
-    jobSeeker: true, // default
-    weaknesses: null,
-    trainingProfile: null,
-  };
-}
-
 export function mapExtendedDataToCandidateToAnalyze(
   data: CandidateDataExtended
 ): CandidateToAnalyzeType {
@@ -70,6 +38,13 @@ export function mapExtendedDataToCandidateToAnalyze(
     trainingProfile: data.trainingProfile ?? null,
   };
 }
+
+// "disability" es texto libre: "No" o "Ninguna" no deben contar como discapacidad
+const indicatesDisability = (text?: string | null): boolean => {
+  const value = (text ?? "").trim();
+  const negative = /^(no|no (especificad[oa]|consta|tiene|procede)|ningun[oa]|n\/a)\.?$/i;
+  return value !== "" && !negative.test(value);
+};
 
 export const transformToCandidateToAnalyze = (
   extendedData: CandidateDataExtended,
@@ -127,7 +102,8 @@ export const transformToCandidateToAnalyze = (
     education: clean.education,
     skills: clean.skills,
     languages: clean.languages,
-    gender: clean.gender === "h" ? "m" : clean.gender,
+    // El modelo interpreta "m" como mujer; "h" (hombre) debe llegar sin convertir
+    gender: clean.gender,
     age: clean.age ?? null,
     maritalStatus: clean.maritalStatus,
     birthCountry: clean.birthCountry,
@@ -137,7 +113,10 @@ export const transformToCandidateToAnalyze = (
     restrainingOrder: clean.restrainingOrder ?? null,
     numChildren: clean.numChildren ?? null,
     workDisability: clean.workDisability ?? null,
-    disabilityFlag: !!clean.disability || clean.workDisability || false,
+    disabilityFlag:
+      clean.disabilityFlag ||
+      clean.workDisability ||
+      indicatesDisability(clean.disability),
     jobSeeker: clean.jobSeeker ?? true,
     weaknesses: clean.weaknesses,
     trainingProfile: clean.trainingProfile,

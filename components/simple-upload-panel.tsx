@@ -63,7 +63,11 @@ export function SimpleUploadPanel({ onFileUploaded }: SimpleUploadPanelProps) {
         const finalCandidate: CandidateData = {
           ...initialCandidate,
           status: "ready_for_review",
-          extendedData: result.data as CandidateDataExtended,
+          // El back responde raw_text; el esquema y la base usan rawText
+          extendedData: {
+            ...result.data,
+            rawText: result.data?.raw_text ?? null,
+          } as CandidateDataExtended,
         };
 
         onFileUploaded(finalCandidate);
@@ -86,7 +90,7 @@ export function SimpleUploadPanel({ onFileUploaded }: SimpleUploadPanelProps) {
     (fileList: FileList | null) => {
       if (!fileList || isUploading) return;
 
-      const validExtensions = [".pdf", ".doc", ".docx", ".txt"];
+      const validExtensions = [".pdf", ".docx", ".txt"];
 
       Array.from(fileList).forEach(async (file) => {
         const extension = file.name
@@ -143,7 +147,7 @@ export function SimpleUploadPanel({ onFileUploaded }: SimpleUploadPanelProps) {
             id="file-upload-simple"
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
             onChange={handleFileInput}
-            accept=".pdf,.doc,.docx,.txt"
+            accept=".pdf,.docx,.txt"
             multiple
           />
 
@@ -173,9 +177,6 @@ export function SimpleUploadPanel({ onFileUploaded }: SimpleUploadPanelProps) {
             <div className="flex flex-wrap gap-2 justify-center text-xs text-muted-foreground">
               <span className="px-2 py-1 bg-background rounded-md border">
                 PDF
-              </span>
-              <span className="px-2 py-1 bg-background rounded-md border">
-                DOC
               </span>
               <span className="px-2 py-1 bg-background rounded-md border">
                 DOCX
