@@ -77,6 +77,31 @@ export const candidateSchema = z.object({
   cvFileName: z.string().optional(),
 });
 
+export const feedbackSchema = z.object({
+  gotJob: z.boolean(),
+  jobTitle: z.string().trim().optional().nullable(),
+  hireDate: z.coerce.date().optional().nullable(),
+  wasRecommended: z.boolean().optional().nullable(),
+  rejectionReason: z
+    .enum([
+      "lack-experience",
+      "low-interview",
+      "transport-issues",
+      "low-demand",
+      "other",
+    ])
+    .optional()
+    .nullable(),
+  additionalComments: z.string().trim().optional().nullable(),
+  predictionAccuracy: z.enum([
+    "very-inaccurate",
+    "inaccurate",
+    "correct",
+    "accurate",
+    "very-accurate",
+  ]),
+});
+
 // export const offerSchema = z.object({
 //   puesto: z.string().min(3, "El puesto debe tener al menos 3 caracteres"),
 //   categoria: z.string().optional(),

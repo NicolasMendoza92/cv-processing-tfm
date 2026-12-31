@@ -12,6 +12,7 @@ import type {
   OfferInput,
   CandidateMatchSummary,
   MatchedCandidate,
+  FeedbackData,
 } from "@/types";
 
 const API_BASE_URL = process.env.API_BASE_URL || "http://127.0.0.1:8000";
@@ -404,19 +405,19 @@ export async function deleteCandidate(id: string) {
 
 export async function sendFeedback(
   candidateId: string,
-  feedbackData: any
-): Promise<{ success: boolean; message: string }> {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      console.log(
-        `[v0] Simulando envío de feedback para ${candidateId}:`,
-        feedbackData
-      );
-      resolve({
-        success: true,
-        message:
-          "Feedback recibido exitosamente. ¡Gracias por contribuir a la mejora del modelo!",
-      });
-    }, 500);
-  });
+  feedbackData: FeedbackData
+): Promise<void> {
+  const response = await fetch(
+    `${baseUrl}/api/candidates/${candidateId}/feedback`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(feedbackData),
+    }
+  );
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Error al guardar el feedback.");
+  }
 }

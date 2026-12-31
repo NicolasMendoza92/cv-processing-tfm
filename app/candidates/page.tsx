@@ -153,14 +153,13 @@ export default function CandidatesPage() {
 
   const handleFeedbackSubmit = async (feedbackData: FeedbackData) => {
     try {
-      const response = await sendFeedback(
-        feedbackData.candidateId,
-        feedbackData
-      );
-      toast("Feedback enviado");
+      await sendFeedback(feedbackData.candidateId, feedbackData);
+      toast.success("Feedback guardado");
     } catch (error) {
       console.error("[v0] Error sending feedback:", error);
-      toast("No se pudo enviar el feedback.");
+      toast.error("No se pudo guardar el feedback.");
+      // El modal debe seguir abierto para no perder lo escrito
+      throw error;
     }
   };
 

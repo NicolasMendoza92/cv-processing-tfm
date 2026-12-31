@@ -432,6 +432,7 @@ export type CandidateWhereInput = {
   previousIncarceration?: Prisma.StringNullableFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
+  feedbacks?: Prisma.FeedbackListRelationFilter
 }
 
 export type CandidateOrderByWithRelationInput = {
@@ -469,6 +470,7 @@ export type CandidateOrderByWithRelationInput = {
   previousIncarceration?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  feedbacks?: Prisma.FeedbackOrderByRelationAggregateInput
 }
 
 export type CandidateWhereUniqueInput = Prisma.AtLeast<{
@@ -509,6 +511,7 @@ export type CandidateWhereUniqueInput = Prisma.AtLeast<{
   previousIncarceration?: Prisma.StringNullableFilter<"Candidate"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Candidate"> | Date | string
+  feedbacks?: Prisma.FeedbackListRelationFilter
 }, "id" | "email">
 
 export type CandidateOrderByWithAggregationInput = {
@@ -628,6 +631,7 @@ export type CandidateCreateInput = {
   previousIncarceration?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  feedbacks?: Prisma.FeedbackCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUncheckedCreateInput = {
@@ -665,6 +669,7 @@ export type CandidateUncheckedCreateInput = {
   previousIncarceration?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  feedbacks?: Prisma.FeedbackUncheckedCreateNestedManyWithoutCandidateInput
 }
 
 export type CandidateUpdateInput = {
@@ -702,6 +707,7 @@ export type CandidateUpdateInput = {
   previousIncarceration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  feedbacks?: Prisma.FeedbackUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateUncheckedUpdateInput = {
@@ -739,6 +745,7 @@ export type CandidateUncheckedUpdateInput = {
   previousIncarceration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  feedbacks?: Prisma.FeedbackUncheckedUpdateManyWithoutCandidateNestedInput
 }
 
 export type CandidateCreateManyInput = {
@@ -971,6 +978,11 @@ export type CandidateSumOrderByAggregateInput = {
   employabilityScore?: Prisma.SortOrder
 }
 
+export type CandidateScalarRelationFilter = {
+  is?: Prisma.CandidateWhereInput
+  isNot?: Prisma.CandidateWhereInput
+}
+
 export type CandidateCreateskillsInput = {
   set: string[]
 }
@@ -1039,6 +1051,213 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type CandidateCreateNestedOneWithoutFeedbacksInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutFeedbacksInput, Prisma.CandidateUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutFeedbacksInput
+  connect?: Prisma.CandidateWhereUniqueInput
+}
+
+export type CandidateUpdateOneRequiredWithoutFeedbacksNestedInput = {
+  create?: Prisma.XOR<Prisma.CandidateCreateWithoutFeedbacksInput, Prisma.CandidateUncheckedCreateWithoutFeedbacksInput>
+  connectOrCreate?: Prisma.CandidateCreateOrConnectWithoutFeedbacksInput
+  upsert?: Prisma.CandidateUpsertWithoutFeedbacksInput
+  connect?: Prisma.CandidateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CandidateUpdateToOneWithWhereWithoutFeedbacksInput, Prisma.CandidateUpdateWithoutFeedbacksInput>, Prisma.CandidateUncheckedUpdateWithoutFeedbacksInput>
+}
+
+export type CandidateCreateWithoutFeedbacksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  experience?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  education?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.CandidateCreateskillsInput | string[]
+  languages?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  summary?: string | null
+  rawText?: string | null
+  cvFileName?: string | null
+  gender?: string | null
+  age?: number | null
+  maritalStatus?: string | null
+  birthCountry?: string | null
+  numLanguages?: number | null
+  hasCar?: boolean | null
+  criminalRecord?: boolean | null
+  restrainingOrder?: boolean | null
+  numChildren?: number | null
+  workDisability?: boolean | null
+  disability?: string | null
+  disabilityFlag?: boolean | null
+  jobSeeker?: boolean | null
+  weaknesses?: string | null
+  trainingProfile?: string | null
+  employabilityScore: number
+  topRecommendations?: Prisma.CandidateCreatetopRecommendationsInput | string[]
+  areasForDevelopment?: Prisma.CandidateCreateareasForDevelopmentInput | string[]
+  interviewQuestions?: Prisma.CandidateCreateinterviewQuestionsInput | string[]
+  lastProcessed: Date | string
+  previousIncarceration?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CandidateUncheckedCreateWithoutFeedbacksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  experience?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  education?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.CandidateCreateskillsInput | string[]
+  languages?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  summary?: string | null
+  rawText?: string | null
+  cvFileName?: string | null
+  gender?: string | null
+  age?: number | null
+  maritalStatus?: string | null
+  birthCountry?: string | null
+  numLanguages?: number | null
+  hasCar?: boolean | null
+  criminalRecord?: boolean | null
+  restrainingOrder?: boolean | null
+  numChildren?: number | null
+  workDisability?: boolean | null
+  disability?: string | null
+  disabilityFlag?: boolean | null
+  jobSeeker?: boolean | null
+  weaknesses?: string | null
+  trainingProfile?: string | null
+  employabilityScore: number
+  topRecommendations?: Prisma.CandidateCreatetopRecommendationsInput | string[]
+  areasForDevelopment?: Prisma.CandidateCreateareasForDevelopmentInput | string[]
+  interviewQuestions?: Prisma.CandidateCreateinterviewQuestionsInput | string[]
+  lastProcessed: Date | string
+  previousIncarceration?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CandidateCreateOrConnectWithoutFeedbacksInput = {
+  where: Prisma.CandidateWhereUniqueInput
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutFeedbacksInput, Prisma.CandidateUncheckedCreateWithoutFeedbacksInput>
+}
+
+export type CandidateUpsertWithoutFeedbacksInput = {
+  update: Prisma.XOR<Prisma.CandidateUpdateWithoutFeedbacksInput, Prisma.CandidateUncheckedUpdateWithoutFeedbacksInput>
+  create: Prisma.XOR<Prisma.CandidateCreateWithoutFeedbacksInput, Prisma.CandidateUncheckedCreateWithoutFeedbacksInput>
+  where?: Prisma.CandidateWhereInput
+}
+
+export type CandidateUpdateToOneWithWhereWithoutFeedbacksInput = {
+  where?: Prisma.CandidateWhereInput
+  data: Prisma.XOR<Prisma.CandidateUpdateWithoutFeedbacksInput, Prisma.CandidateUncheckedUpdateWithoutFeedbacksInput>
+}
+
+export type CandidateUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experience?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  education?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.CandidateUpdateskillsInput | string[]
+  languages?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cvFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numLanguages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  criminalRecord?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  restrainingOrder?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  numChildren?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workDisability?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disability?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityFlag?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  jobSeeker?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weaknesses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employabilityScore?: Prisma.FloatFieldUpdateOperationsInput | number
+  topRecommendations?: Prisma.CandidateUpdatetopRecommendationsInput | string[]
+  areasForDevelopment?: Prisma.CandidateUpdateareasForDevelopmentInput | string[]
+  interviewQuestions?: Prisma.CandidateUpdateinterviewQuestionsInput | string[]
+  lastProcessed?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousIncarceration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CandidateUncheckedUpdateWithoutFeedbacksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experience?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  education?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  skills?: Prisma.CandidateUpdateskillsInput | string[]
+  languages?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rawText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cvFileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maritalStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthCountry?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  numLanguages?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  hasCar?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  criminalRecord?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  restrainingOrder?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  numChildren?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  workDisability?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  disability?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  disabilityFlag?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  jobSeeker?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  weaknesses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employabilityScore?: Prisma.FloatFieldUpdateOperationsInput | number
+  topRecommendations?: Prisma.CandidateUpdatetopRecommendationsInput | string[]
+  areasForDevelopment?: Prisma.CandidateUpdateareasForDevelopmentInput | string[]
+  interviewQuestions?: Prisma.CandidateUpdateinterviewQuestionsInput | string[]
+  lastProcessed?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  previousIncarceration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type CandidateCountOutputType
+ */
+
+export type CandidateCountOutputType = {
+  feedbacks: number
+}
+
+export type CandidateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  feedbacks?: boolean | CandidateCountOutputTypeCountFeedbacksArgs
+}
+
+/**
+ * CandidateCountOutputType without action
+ */
+export type CandidateCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CandidateCountOutputType
+   */
+  select?: Prisma.CandidateCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CandidateCountOutputType without action
+ */
+export type CandidateCountOutputTypeCountFeedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FeedbackWhereInput
+}
 
 
 export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1076,6 +1295,8 @@ export type CandidateSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   previousIncarceration?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  feedbacks?: boolean | Prisma.Candidate$feedbacksArgs<ExtArgs>
+  _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["candidate"]>
 
 export type CandidateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1190,10 +1411,18 @@ export type CandidateSelectScalar = {
 }
 
 export type CandidateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "experience" | "education" | "skills" | "languages" | "summary" | "rawText" | "cvFileName" | "gender" | "age" | "maritalStatus" | "birthCountry" | "numLanguages" | "hasCar" | "criminalRecord" | "restrainingOrder" | "numChildren" | "workDisability" | "disability" | "disabilityFlag" | "jobSeeker" | "weaknesses" | "trainingProfile" | "employabilityScore" | "topRecommendations" | "areasForDevelopment" | "interviewQuestions" | "lastProcessed" | "previousIncarceration" | "createdAt" | "updatedAt", ExtArgs["result"]["candidate"]>
+export type CandidateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  feedbacks?: boolean | Prisma.Candidate$feedbacksArgs<ExtArgs>
+  _count?: boolean | Prisma.CandidateCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type CandidateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CandidateIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $CandidatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Candidate"
-  objects: {}
+  objects: {
+    feedbacks: Prisma.$FeedbackPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -1623,6 +1852,7 @@ readonly fields: CandidateFieldRefs;
  */
 export interface Prisma__CandidateClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  feedbacks<T extends Prisma.Candidate$feedbacksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Candidate$feedbacksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1703,6 +1933,10 @@ export type CandidateFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * Filter, which Candidate to fetch.
    */
   where: Prisma.CandidateWhereUniqueInput
@@ -1721,6 +1955,10 @@ export type CandidateFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * Filter, which Candidate to fetch.
    */
   where: Prisma.CandidateWhereUniqueInput
@@ -1738,6 +1976,10 @@ export type CandidateFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Candidate
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
   /**
    * Filter, which Candidate to fetch.
    */
@@ -1787,6 +2029,10 @@ export type CandidateFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * Filter, which Candidate to fetch.
    */
   where?: Prisma.CandidateWhereInput
@@ -1835,6 +2081,10 @@ export type CandidateFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * Filter, which Candidates to fetch.
    */
   where?: Prisma.CandidateWhereInput
@@ -1877,6 +2127,10 @@ export type CandidateCreateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Candidate
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
   /**
    * The data needed to create a Candidate.
    */
@@ -1925,6 +2179,10 @@ export type CandidateUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Candidate
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
   /**
    * The data needed to update a Candidate.
    */
@@ -1992,6 +2250,10 @@ export type CandidateUpsertArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * The filter to search for the Candidate to update in case it exists.
    */
   where: Prisma.CandidateWhereUniqueInput
@@ -2018,6 +2280,10 @@ export type CandidateDeleteArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
+  /**
    * Filter which Candidate to delete.
    */
   where: Prisma.CandidateWhereUniqueInput
@@ -2038,6 +2304,30 @@ export type CandidateDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * Candidate.feedbacks
+ */
+export type Candidate$feedbacksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Feedback
+   */
+  select?: Prisma.FeedbackSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Feedback
+   */
+  omit?: Prisma.FeedbackOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FeedbackInclude<ExtArgs> | null
+  where?: Prisma.FeedbackWhereInput
+  orderBy?: Prisma.FeedbackOrderByWithRelationInput | Prisma.FeedbackOrderByWithRelationInput[]
+  cursor?: Prisma.FeedbackWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FeedbackScalarFieldEnum | Prisma.FeedbackScalarFieldEnum[]
+}
+
+/**
  * Candidate without action
  */
 export type CandidateDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2049,4 +2339,8 @@ export type CandidateDefaultArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Candidate
    */
   omit?: Prisma.CandidateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CandidateInclude<ExtArgs> | null
 }

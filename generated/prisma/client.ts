@@ -45,6 +45,11 @@ export { Prisma }
  */
 export type Candidate = Prisma.CandidateModel
 /**
+ * Model Feedback
+ * 
+ */
+export type Feedback = Prisma.FeedbackModel
+/**
  * Model Offer
  * 
  */

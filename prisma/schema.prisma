@@ -42,8 +42,29 @@ model Candidate {
   previousIncarceration String?
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
+  feedbacks             Feedback[]
 
   @@map("candidates")
+}
+
+// Resultado laboral real de un candidato, registrado por el técnico.
+// Se guarda el score vigente en ese momento porque el candidato puede reevaluarse después.
+model Feedback {
+  id                 String    @id @default(uuid())
+  candidateId        String    @map("candidate_id")
+  candidate          Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  gotJob             Boolean   @map("got_job")
+  jobTitle           String?   @map("job_title")
+  hireDate           DateTime? @map("hire_date") @db.Date
+  wasRecommended     Boolean?  @map("was_recommended")
+  rejectionReason    String?   @map("rejection_reason")
+  additionalComments String?   @map("additional_comments")
+  predictionAccuracy String    @map("prediction_accuracy")
+  employabilityScore Float?    @map("employability_score")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  @@index([candidateId])
+  @@map("feedbacks")
 }
 
 model Offer {

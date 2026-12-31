@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Candidate: 'Candidate',
+  Feedback: 'Feedback',
   Offer: 'Offer'
 } as const
 
@@ -109,6 +110,23 @@ export const CandidateScalarFieldEnum = {
 } as const
 
 export type CandidateScalarFieldEnum = (typeof CandidateScalarFieldEnum)[keyof typeof CandidateScalarFieldEnum]
+
+
+export const FeedbackScalarFieldEnum = {
+  id: 'id',
+  candidateId: 'candidateId',
+  gotJob: 'gotJob',
+  jobTitle: 'jobTitle',
+  hireDate: 'hireDate',
+  wasRecommended: 'wasRecommended',
+  rejectionReason: 'rejectionReason',
+  additionalComments: 'additionalComments',
+  predictionAccuracy: 'predictionAccuracy',
+  employabilityScore: 'employabilityScore',
+  createdAt: 'createdAt'
+} as const
+
+export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
 
 
 export const OfferScalarFieldEnum = {
